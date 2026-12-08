@@ -56,9 +56,18 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
-```
-Your answer...
-```
+Solution Proposed:
+1. SCD Type 1 : Overwrites the old value
+    - The customer address is updated with latest address always and old address is overwritten.
+    - We cann't access the old customer address after the update is completed.
+    - The table has only active customer address records.
+
+2. SCD Type 2: Maintain History
+    - A new customer address record is created when new address is added.
+    - We can access the old customer address along with the latest customer address.
+    - The table has both active and inactive records.
+    - The table uses additional field like start_date , end_date, current_flag to differentiate between active and historical records.
+
 
 ***
 
